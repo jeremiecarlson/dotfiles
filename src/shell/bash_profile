@@ -19,12 +19,23 @@ source_bash_files() {
                       # not be under version control.
     )
 
+    # Agent shells (Claude Code, etc.) snapshot whatever gets defined
+    # here, so give them only the environment: no aliases, functions,
+    # options, or prompt that would change how plain commands behave.
+
+    declare -r -a AGENT_FILES_TO_SOURCE=(
+        "bash_init"
+        "bash_exports"
+        "bash.local"
+    )
+
     local file=""
     local i=""
+    local -a files=()
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    cd "$(dirname "$(readlink "${BASH_SOURCE[0]}")")" \
+    builtin cd "$(dirname "$(readlink "${BASH_SOURCE[0]}")")" \
         && . "../os/utils.sh"
 
     # shellcheck disable=SC2034
@@ -32,9 +43,15 @@ source_bash_files() {
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    for i in ${!FILES_TO_SOURCE[*]}; do
+    if [ -n "$CLAUDECODE$AI_AGENT" ]; then
+        files=("${AGENT_FILES_TO_SOURCE[@]}")
+    else
+        files=("${FILES_TO_SOURCE[@]}")
+    fi
 
-        file="$HOME/.${FILES_TO_SOURCE[$i]}"
+    for i in "${files[@]}"; do
+
+        file="$HOME/.$i"
 
         [ -r "$file" ] \
             && . "$file"
@@ -43,7 +60,7 @@ source_bash_files() {
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    cd "$CURRENT_DIRECTORY"
+    builtin cd "$CURRENT_DIRECTORY" || return
 
 }
 
@@ -57,4 +74,5 @@ unset -f source_bash_files
 # Clear system messages (system copyright notice, the date
 # and time of the last login, the message of the day, etc.).
 
-clear
+[ -z "$CLAUDECODE$AI_AGENT" ] \
+    && clear

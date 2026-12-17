@@ -114,6 +114,3 @@ fi
 # Make Python use UTF-8 encoding for output to stdin/stdout/stderr.
 
 export PYTHONIOENCODING="UTF-8"
-
-# Retool dev
-export RETOOL_PLATFORM_ENG="jeremie"

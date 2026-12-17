@@ -5,7 +5,18 @@
 # Automatically list directory contents after `cd`.
 
 cd() {
-    builtin cd "$@" && ls
+    builtin cd "$@" || return
+    [[ $- == *i* ]] && ls
+    return 0
+}
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+# Run Claude Code while keeping the Mac awake (args pass through,
+# e.g. `cc --resume`, `cc -c`).
+
+cc() {
+    caffeinate -isdm claude --dangerously-skip-permissions "$@"
 }
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

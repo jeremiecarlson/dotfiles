@@ -19,8 +19,6 @@ alias mv="mv -iv"
 #             │└─ list moved files
 #             └─ prompt before overwriting an existing file
 
-alias rm="rm -rf --"
-
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 alias :q="exit"
