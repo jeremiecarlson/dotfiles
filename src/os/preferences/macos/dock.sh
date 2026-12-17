@@ -47,7 +47,7 @@ execute "defaults write com.apple.dock show-recents -bool false" \
 execute "defaults write com.apple.dock showhidden -bool true" \
     "Make icons of hidden applications translucent"
 
-execute "defaults write com.apple.dock tilesize -int 60" \
+execute "defaults write com.apple.dock tilesize -int 48" \
     "Set icon size"
 
 execute "defaults write com.apple.dock wvous-tr-corner -int 0" \
@@ -59,7 +59,7 @@ execute "defaults write com.apple.dock wvous-tl-corner -int 0" \
 execute "defaults write com.apple.dock wvous-bl-corner -int 0" \
     "Disable bottom left hot corner"
 
-execute "defaults write com.apple.dock wvous-br-corner -int 0" \
-    "Disable bottom right hot corner"
+execute "defaults write com.apple.dock wvous-br-corner -int 5" \
+    "Start screen saver from bottom right hot corner"
 
 killall "Dock" &> /dev/null
