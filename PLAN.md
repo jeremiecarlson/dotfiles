@@ -1,6 +1,6 @@
 # Dotfiles modernization plan
 
-Status: **Phases 0–7 done locally (2026-12-16)**. Pending: renaming the GitHub repo and pushing (see §6).
+Status: **Done (2026-12-16)**. Pushed to jeremiecarlson/dotfiles.
 Written 2026-12-16 from an audit of this repo, upstream `alrra/dotfiles`, and `~/.bash_history` (9,100 commands since Apr 2025).
 
 ## 1. What you have today
@@ -113,7 +113,7 @@ Each phase is one commit (or a few), and each is verified before the next starts
 
 ## 6. Outcome and deviations from the plan
 
-- **Phase 0**: the fork had two real edits (IT-safe LSQuarantine, setup repo name). Kept via fast-forward. Renaming to `dotfiles` is **blocked**: `jeremiecarlson/dotfiles` already exists (an old paulirish fork, last push Jan 2024).
+- **Phase 0**: the fork had two real edits (IT-safe LSQuarantine, setup repo name). Kept via fast-forward. The old `jeremiecarlson/dotfiles` (a paulirish fork) was renamed to `dotfiles-paulirish` and archived, then this fork was renamed to `dotfiles`. Commits use the GitHub noreply email.
 - **Phase 1**: went further than per-alias fixes. Agent shells (`CLAUDECODE`/`AI_AGENT`) now load only init, exports and `~/.bash.local`, because Claude Code's shell snapshot was importing every alias, function and `shopt`.
 - **Phase 2**: merged upstream (instead of cherry-picking) so `main..upstream/main` stays meaningful, then reverted Chromium, 24h clock and the `cd..` removal.
 - **Phase 3**: also found that `~/.config/git/ignore` was never read (`core.excludesFile` is set), so its `.claude/settings.local.json` and `CLAUDE.local.md` rules were inactive. Moved them into the tracked gitignore. Kept `~/.zshrc`: apps that spawn zsh need it for Homebrew's PATH.

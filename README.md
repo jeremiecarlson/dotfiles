@@ -7,7 +7,7 @@ to what I actually use (see [PLAN.md](PLAN.md) for the audit behind it).
 ## Setup
 
 ```bash
-bash -c "$(curl -LsS https://raw.github.com/jeremiecarlson/dotfiles-update/main/src/os/setup.sh)"
+bash -c "$(curl -LsS https://raw.github.com/jeremiecarlson/dotfiles/main/src/os/setup.sh)"
 ```
 
 That downloads the repo, then:
