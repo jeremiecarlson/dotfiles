@@ -12,10 +12,26 @@ bash -c "$(curl -LsS https://raw.github.com/jeremiecarlson/dotfiles/main/src/os/
 
 That downloads the repo, then:
 
-1. symlinks `src/*` into `$HOME` (`src/os/create_symbolic_links.sh`),
-2. installs Xcode CLT, Homebrew, the [`Brewfile`](Brewfile), and mise tools,
-3. applies macOS preferences (`src/os/preferences/macos`),
-4. points the repo at this fork.
+1. symlinks `src/*` into `$HOME` and creates the untracked local files,
+2. installs Xcode, Homebrew, the [`Brewfile`](Brewfile) (accepting
+   Microsoft's ODBC driver license), Git LFS, Claude Code, and mise tools,
+3. applies macOS preferences (`src/os/preferences/macos`), including
+   Touch ID for `sudo`,
+4. signs in to GitHub with `gh` (HTTPS, no SSH key) and points the repo
+   at this fork.
+
+### After setup (manual, per machine)
+
+- [ ] Put your name and email in `~/.gitconfig.local` (commits fail until
+      you do; use the GitHub noreply address for this repo).
+- [ ] Add work settings to `~/.bash.local` (e.g. `RETOOL_PLATFORM_ENG`,
+      `JAVA_HOME`, Claude Code telemetry).
+- [ ] Sign in to Claude Code (`claude`) and install its plugins.
+- [ ] In each big work repo: `mise install`, then
+      `git config core.fsmonitor true && git config core.untrackedCache true && git maintenance start`.
+- [ ] In `retool_development`: recreate `pyvenv` and add a
+      `mise.local.toml` with `[env] _.python.venv = { path = "pyvenv" }`
+      plus the unixodbc `LDFLAGS`/`CPPFLAGS`.
 
 Refresh the Brewfile after installing or removing something:
 

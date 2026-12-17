@@ -57,6 +57,7 @@ brew "mise"
 brew "mkcert"
 # Utility for managing network connections
 brew "netcat"
+brew "opencode"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
 # Development kit for the Java programming language
@@ -107,7 +108,9 @@ brew "microsoft/mssql-release/mssql-tools18", trusted: true
 # A dev environment as code for microservice apps
 brew "tilt-dev/tap/tilt", trusted: true
 # Web browser
+cask "claude"
 cask "firefox"
+cask "ghostty"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
 # Local-first alternative to Logitech Options+ for HID++ devices

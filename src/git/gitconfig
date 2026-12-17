@@ -156,6 +156,12 @@
 
     sort = version:refname
 
+[url "https://github.com/"]
+
+    # Use HTTPS (authenticated by `gh`) even for `git@github.com:` URLs.
+
+    insteadOf = git@github.com:
+
 [user]
 
     # Do not guess the user's identity.

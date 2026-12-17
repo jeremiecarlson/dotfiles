@@ -117,6 +117,19 @@ fi
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+# Tools installed outside Homebrew: Claude Code and pipx
+# (~/.local/bin) and `pnpm add -g` globals.
+
+export PNPM_HOME="$HOME/Library/pnpm"
+
+[[ ":$PATH:" != *":$PNPM_HOME:"* ]] \
+    && export PATH="$PNPM_HOME:$PATH"
+
+[[ ":$PATH:" != *":$HOME/.local/bin:"* ]] \
+    && export PATH="$PATH:$HOME/.local/bin"
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 # Make Python use UTF-8 encoding for output to stdin/stdout/stderr.
 
 export PYTHONIOENCODING="UTF-8"

@@ -6,10 +6,11 @@ cd "$(dirname "${BASH_SOURCE[0]}")" \
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 main() {
-    ssh -T git@github.com &> /dev/null
+    # GitHub over HTTPS, authenticated by `gh` (no SSH key needed).
 
-    if [ $? -ne 1 ]; then
-        ./set_github_ssh_key.sh \
+    if ! gh auth status &> /dev/null; then
+        gh auth login --git-protocol https --web \
+            && gh auth setup-git \
             || return 1
     fi
 
