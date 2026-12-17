@@ -27,6 +27,8 @@ create_symlinks() {
         "vim/vimrc"
 
         # "source|target" links to a path under $HOME.
+        "claude/CLAUDE.md|.claude/CLAUDE.md"
+        "claude/settings.json|.claude/settings.json"
         "ghostty/config|.config/ghostty/config"
         "mise/config.toml|.config/mise/config.toml"
 
