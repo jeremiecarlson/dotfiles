@@ -2,6 +2,14 @@
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+# Automatically list directory contents after `cd`.
+
+cd() {
+    builtin cd "$@" && ls
+}
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 # Create data URI from a file.
 
 datauri() {

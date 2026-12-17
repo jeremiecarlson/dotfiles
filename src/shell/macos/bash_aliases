@@ -20,6 +20,12 @@ alias brewu="brew update --quiet \
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+# Run Claude Code while keeping the Mac awake.
+
+alias cc="caffeinate -isdm claude --dangerously-skip-permissions"
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 # Clear DNS cache.
 
 alias clear-dns-cache="sudo dscacheutil -flushcache; \

@@ -2,3 +2,11 @@
 
 [ -n "$PS1" ] \
     && . "$HOME/.bash_profile"
+
+
+alias pnpm-switch="ls pnpm-lock.yaml &>/dev/null && corepack prepare --activate pnpm@\$(jq -r .devDependencies.pnpm < package.json) || echo Move to root of retool_development"
+export JAVA_HOME="$(/usr/libexec/java_home)"
+export PATH="${JAVA_HOME}/bin:$PATH"
+export LDFLAGS="-L/opt/homebrew/opt/unixodbc/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/unixodbc/include"
+source /Users/jeremie/projects/retool_development/pyvenv/bin/activate

@@ -280,6 +280,7 @@
     # annotated tags when pushing branches out.
 
     followTags = true
+	autoSetupRemote = true
 
 [rebase]
 

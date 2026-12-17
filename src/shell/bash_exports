@@ -87,7 +87,7 @@ export NODE_REPL_HISTORY_SIZE=10000
 # If not set, make new shells get the history lines from all previous
 # shells instead of the default "last window closed" history.
 
-if ! printf "%s" "$PROMPT_COMMAND" | grep "history -a" &> /dev/null; then
+if [[ "$PROMPT_COMMAND" != *"history -a"* ]]; then
     export PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
 fi
 
@@ -104,9 +104,9 @@ fi
 #
 # error everytime the prompt is displayed.
 
-if  printf "%s" "$PROMPT_COMMAND" | grep "update_terminal_cwd" &> /dev/null &&
-    ! command -v update_terminal_cwd &> /dev/null; then
-    export PROMPT_COMMAND="$(printf "%s" "$PROMPT_COMMAND" | sed 's/\(.*\)update_terminal_cwd;*\(.*\)/\1\2/g')"
+if [[ "$PROMPT_COMMAND" == *"update_terminal_cwd"* ]] &&
+   ! command -v update_terminal_cwd &> /dev/null; then
+    export PROMPT_COMMAND="${PROMPT_COMMAND//update_terminal_cwd;/}"
 fi
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -114,3 +114,6 @@ fi
 # Make Python use UTF-8 encoding for output to stdin/stdout/stderr.
 
 export PYTHONIOENCODING="UTF-8"
+
+# Retool dev
+export RETOOL_PLATFORM_ENG="jeremie"

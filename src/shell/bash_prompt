@@ -30,6 +30,8 @@ get_git_repository_details() {
 
     local branchName=""
     local tmp=""
+    local line=""
+    local hasStaged="" hasUnstaged="" hasUntracked=""
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -48,47 +50,37 @@ get_git_repository_details() {
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    # Check for uncommitted changes in the index.
+    # Use a single `git status` call instead of separate git commands
+    # for staged, unstaged, and untracked checks.
 
-    if ! git diff --quiet --ignore-submodules --cached; then
-        tmp="$tmp+";
-    fi
+    while IFS= read -r line; do
+        if [[ "$line" == "## "* ]]; then
+            branchName="${line#\#\# }"
+            branchName="${branchName%%...*}"
+        elif [[ "$line" == "??"* ]]; then
+            hasUntracked=1
+        else
+            [[ "${line:0:1}" != " " ]] && hasStaged=1
+            [[ "${line:1:1}" != " " ]] && hasUnstaged=1
+        fi
+    done < <(git status --porcelain --branch 2>/dev/null)
 
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    [ -z "$branchName" ] \
+        && branchName="$(git rev-parse --short HEAD 2>/dev/null || printf "(unknown)")"
 
-    # Check for unstaged changes.
-
-    if ! git diff-files --quiet --ignore-submodules --; then
-        tmp="$tmp!";
-    fi
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-    # Check for untracked files.
-
-    if [ -n "$(git ls-files --others --exclude-standard)" ]; then
-        tmp="$tmp?";
-    fi
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    [ -n "$hasStaged" ]    && tmp+="+"
+    [ -n "$hasUnstaged" ]  && tmp+="!"
+    [ -n "$hasUntracked" ] && tmp+="?"
 
     # Check for stashed files.
 
-    if git rev-parse --verify refs/stash &>/dev/null; then
-        tmp="$tmp$";
-    fi
+    git rev-parse --verify refs/stash &>/dev/null \
+        && tmp+='$'
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     [ -n "$tmp" ] \
         && tmp=" [$tmp]"
-
-    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-    branchName="$( printf "%s" "$( git rev-parse --abbrev-ref HEAD 2> /dev/null \
-        || git rev-parse --short HEAD 2> /dev/null \
-        || printf " (unknown)" )" | \
-        tr -d "\n" )"
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
