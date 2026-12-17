@@ -18,3 +18,24 @@ cd() {
 cc() {
     caffeinate -isdm claude --dangerously-skip-permissions "$@"
 }
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+# Show what's listening on a port; `-k` also kills it.
+# Usage: port 3100 [-k]
+
+port() {
+    local pids=""
+
+    pids="$(lsof -nP -t -iTCP:"$1" -sTCP:LISTEN)" || {
+        printf "Nothing listening on :%s\n" "$1"
+        return 1
+    }
+
+    lsof -nP -iTCP:"$1" -sTCP:LISTEN
+
+    if [ "$2" = "-k" ]; then
+        # shellcheck disable=SC2086
+        kill $pids
+    fi
+}

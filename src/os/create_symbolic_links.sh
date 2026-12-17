@@ -28,6 +28,7 @@ create_symlinks() {
         "vim/vimrc"
 
         # "source|target" links to a path under $HOME.
+        "ghostty/config|.config/ghostty/config"
         "mise/config.toml|.config/mise/config.toml"
 
     )
