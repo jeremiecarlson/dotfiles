@@ -13,3 +13,7 @@ print_in_purple "\n • Installs\n\n"
 execute \
     "brew bundle --file=../../../Brewfile" \
     "Install everything in the Brewfile"
+
+execute \
+    "mise install" \
+    "Install tools from the mise config"

@@ -1,6 +1,6 @@
 # Dotfiles modernization plan
 
-Status: **decisions made (see §5)**, ready to start Phase 0. Nothing has been changed yet.
+Status: **Phases 0–7 done locally (2026-12-16)**. Pending: renaming the GitHub repo and pushing (see §6).
 Written 2026-12-16 from an audit of this repo, upstream `alrra/dotfiles`, and `~/.bash_history` (9,100 commands since Apr 2025).
 
 ## 1. What you have today
@@ -110,3 +110,13 @@ Each phase is one commit (or a few), and each is verified before the next starts
 3. **Toolchain**: mise, replacing Volta + nvm + pyenv.
 4. **Fork**: rename to `dotfiles`, keep public. Identity goes in `~/.gitconfig.local`.
 5. **Claude alias**: keep `cc`, as an argument-passing function.
+
+## 6. Outcome and deviations from the plan
+
+- **Phase 0**: the fork had two real edits (IT-safe LSQuarantine, setup repo name). Kept via fast-forward. Renaming to `dotfiles` is **blocked**: `jeremiecarlson/dotfiles` already exists (an old paulirish fork, last push Jan 2024).
+- **Phase 1**: went further than per-alias fixes. Agent shells (`CLAUDECODE`/`AI_AGENT`) now load only init, exports and `~/.bash.local`, because Claude Code's shell snapshot was importing every alias, function and `shopt`.
+- **Phase 2**: merged upstream (instead of cherry-picking) so `main..upstream/main` stays meaningful, then reverted Chromium, 24h clock and the `cd..` removal.
+- **Phase 3**: also found that `~/.config/git/ignore` was never read (`core.excludesFile` is set), so its `.claude/settings.local.json` and `CLAUDE.local.md` rules were inactive. Moved them into the tracked gitignore. Kept `~/.zshrc`: apps that spawn zsh need it for Homebrew's PATH.
+- **Phase 4**: pyenv **kept**. The retool_development venv is built on pyenv's Python 3.9.19 (EOL). mise manages Node plus the repo-scoped venv and unixodbc flags via `mise.local.toml`. Agent shells use mise shims: right Node/pnpm, but no venv auto-activation (use `mise x -- python`). Removed ~/.volta and ~/.nvm (3.4 GB).
+- **Phase 5**: `pull.rebase` **not** set. Pulls are `dev` fast-forwards, and rebasing feature branches that merged `dev` would replay it.
+- **Phase 6**: zoxide/fzf skipped (optional).

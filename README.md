@@ -1,195 +1,54 @@
-# [alrra][repo]’s dotfiles
+# dotfiles
 
-[![CI status for macOS][ci badge macos]][ci link macos]
-
-These are the base dotfiles that I start with when I set up
-a new environment (for more specific local needs I use the
-[`*.local`](#local-settings) files).
-
-## Table of Contents
-
-* [🔧 Setup](#setup)
-* [📸 Screenshots](#screenshots)
-  * [🔁 Git](#git)
-  * [⌨️  Vim](#vim)
-* [💄 Customize](#customize)
-  * [🔀 Forks](#forks)
-  * [🌐 Local Settings](#local-settings)
-    * [🐚 `~/.bash.local`](#bashlocal)
-    * [🔁 `~/.gitconfig.local`](#gitconfiglocal)
-    * [⌨️  `~/.vimrc.local`](#vimrclocal)
-* [↕️  Update](#update)
-* [📑 License](#license)
+My macOS setup: Bash, Git, a minimal Vim, Ghostty, mise, and a Brewfile.
+Forked from [alrra/dotfiles](https://github.com/alrra/dotfiles) and trimmed
+to what I actually use (see [PLAN.md](PLAN.md) for the audit behind it).
 
 ## Setup
 
-To set up the dotfiles run the appropriate snippet in the terminal:
-
-> [!CAUTION]
-> __DO NOT__ run the setup script if you do not fully understand
-> [what it does][setup]. Seriously, __DON'T__!
-
-| OS | Snippet |
-| :--- | :--- |
-| macOS | `bash -c "$(curl -LsS https://raw.githubusercontent.com/alrra/dotfiles/main/src/os/setup.sh)"` |
-
-That's it! ✨
-
-The setup process will:
-
-* Download the dotfiles on your computer (by default it will suggest
-  `~/projects/dotfiles`).
-* [Symlink][symlink] the [Git], [shell], [tmux], and [Vim] related files.
-* Install applications / command-line tools for [macOS][install macos].
-* Set custom [macOS][preferences macos].
-* Install the [Vim][vim plugins] and
-  [VSCodium][VSCodium plugins] plugins.
-
-Setup process in action:
-
-<!-- markdownlint-disable MD033 -->
-| <video src="https://user-images.githubusercontent.com/1223565/236653425-5beae04a-39e3-4f29-8113-009e402818e6.mp4" title="Setup process on macOS"/> |
-| :---: |
-<!-- markdownlint-enable MD033 -->
-
-## Screenshots
-
-### Git
-
-Output for `git status`:
-
-| ![Output for Git status on macOS][git output macos] |
-| :---: |
-| macOS |
-
-Output for `git log`:
-
-| ![Output for Git log on macOS][git log macos] |
-| :---: |
-| macOS |
-
-### Vim
-
-| ![Vim on macOS][vim macos] |
-| :---: |
-| macOS |
-
-## Customize
-
-### Local Settings
-
-The dotfiles can be easily extended to suit additional local
-requirements by using the following files:
-
-#### `~/.bash.local`
-
-The `~/.bash.local` file will be automatically sourced after all
-the other [Bash related files][shell], thus, allowing its content
-to add to or overwrite the existing aliases, settings, `PATH`, etc.
-
-Here is an example:
-
-```shell
-#!/bin/bash
-
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-# Set PATH additions.
-
-PATH="/Users/alrra/projects/dotfiles/src/bin/:$PATH"
-
-export PATH
-
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-# Set local aliases.
-
-alias g="git"
+```bash
+bash -c "$(curl -LsS https://raw.github.com/jeremiecarlson/dotfiles-update/main/src/os/setup.sh)"
 ```
 
-#### `~/.gitconfig.local`
+That downloads the repo, then:
 
-The `~/.gitconfig.local` file will be automatically included after
-the configurations from `~/.gitconfig`, thus, allowing its content
-to overwrite or add to the existing Git configurations.
+1. symlinks `src/*` into `$HOME` (`src/os/create_symbolic_links.sh`),
+2. installs Xcode CLT, Homebrew, the [`Brewfile`](Brewfile), and mise tools,
+3. applies macOS preferences (`src/os/preferences/macos`),
+4. points the repo at this fork.
 
-__Note:__ Use `~/.gitconfig.local` to store sensitive information
-such as the Git user credentials, e.g.:
+Refresh the Brewfile after installing or removing something:
 
-```gitconfig
-[commit]
-    gpgsign = true
-
-[gpg]
-    format = ssh
-
-[gpg "ssh"]
-    allowedSignersFile = ~/.ssh/allowed_signers
-
-[user]
-    name = Your Name
-    email = account@example.com
-    signingkey = "..."
+```bash
+brew bundle dump --file=Brewfile --force --describe
 ```
 
-#### `~/.vimrc.local`
+## What's in it
 
-The `~/.vimrc.local` file will be automatically sourced after
-`~/.vimrc`, thus, allowing its content to add or overwrite the
-settings from `~/.vimrc`.
+| Path | Notes |
+|---|---|
+| `src/shell` | Bash config. Agent shells (`CLAUDECODE` / `AI_AGENT` set) load only `bash_init`, `bash_exports` and `~/.bash.local`. No aliases, functions or options. |
+| `src/git` | Git config tuned for a rebase-on-`dev` workflow (autostash, rerere, zdiff3, `git pf`). |
+| `src/mise` | Global mise config: Node 24 by default, and repos' `.nvmrc` files are honored. |
+| `src/vim` | ~25-line vimrc. Vim is only Git's editor. |
+| `src/ghostty` | Ghostty config. |
 
-Here is an example:
+Handy bits: `cc` (Claude Code, Mac kept awake, args pass through),
+`port 3100 [-k]`, `cd..`, and `gi`/`gti` for typos.
 
-```vim
-" Disable arrow keys in insert mode.
+## Local, untracked settings
 
-inoremap <Down>  <ESC>:echoe "Use j"<CR>
-inoremap <Left>  <ESC>:echoe "Use h"<CR>
-inoremap <Right> <ESC>:echoe "Use l"<CR>
-inoremap <Up>    <ESC>:echoe "Use k"<CR>
+* `~/.bash.local`: machine- and work-specific exports and `PATH`.
+* `~/.gitconfig.local`: name, email, credential helpers.
+* `mise.local.toml` (globally gitignored): per-repo environment,
+  e.g. activating a virtualenv.
 
-" Disable arrow keys in normal mode.
+## Upstream
 
-nnoremap <Down>  :echoe "Use j"<CR>
-nnoremap <Left>  :echoe "Use h"<CR>
-nnoremap <Right> :echoe "Use l"<CR>
-nnoremap <Up>    :echoe "Use k"<CR>
+`upstream` is alrra/dotfiles. To review new changes:
+
+```bash
+git fetch upstream && git log --oneline main..upstream/main
 ```
 
-### Forks
-
-If you decide to [fork] this project, do not forget to substitute
-my username with your own in the [setup snippets](#setup) and [in
-the setup script][setup script].
-
-## Update
-
-To update the dotfiles you can either run the [setup script][setup]
-or, if you want to update one particular part, run the appropriate
-[os script](src/os).
-
-## License
-
-The code is available under the [MIT license][license].
-
-<!-- Link labels: -->
-
-[ci badge macos]: https://github.com/alrra/dotfiles/workflows/macOS/badge.svg
-[ci link macos]: https://github.com/alrra/dotfiles/actions?query=workflow%3AmacOS
-[fork]: https://help.github.com/en/github/getting-started-with-github/fork-a-repo
-[git log macos]: https://user-images.githubusercontent.com/1223565/101947422-519fc580-3ba5-11eb-90bc-1438072a45e1.png
-[git output macos]: https://user-images.githubusercontent.com/1223565/101947419-51072f00-3ba5-11eb-9e8e-fea987ac97c2.png
-[Git]: src/git
-[install macos]: src/os/installs/macos
-[license]: LICENSE.txt
-[preferences macos]: src/os/preferences/macos
-[repo]: https://github.com/alrra
-[setup script]: https://github.com/alrra/dotfiles/blob/main/src/os/setup.sh#L3
-[setup]: src/os/setup.sh
-[shell]: src/shell
-[symlink]: src/os/create_symbolic_links.sh
-[tmux]: src/tmux
-[vim macos]: https://user-images.githubusercontent.com/1223565/101947425-52385c00-3ba5-11eb-9a2a-13e7910d3673.png
-[vim plugins]: src/vim/vim/pack/minpac/start
-[Vim]: src/vim
-[vscodium plugins]: src/os/installs/macos/vscodium.sh
+Merge, then revert what doesn't fit (e.g. Chromium, VSCodium).
