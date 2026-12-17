@@ -20,6 +20,13 @@ That downloads the repo, then:
 4. signs in to GitHub with `gh` (HTTPS, no SSH key) and points the repo
    at this fork.
 
+### With an agent
+
+Run the one-liner above yourself (it needs `sudo` and a few GUI prompts),
+then `cd ~/projects/dotfiles && claude` and ask it to finish setting up the
+Mac. It follows [AGENTS.md](AGENTS.md): it fills in the checklist below
+(asking you for values) and runs `scripts/doctor.sh` until everything passes.
+
 ### After setup (manual, per machine)
 
 - [ ] Put your name and email in `~/.gitconfig.local` (commits fail until
