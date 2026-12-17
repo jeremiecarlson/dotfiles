@@ -1,3 +1,16 @@
+[alias]
+
+    # Safer `push -f`: refuse to overwrite commits on the remote
+    # that you haven't fetched and integrated locally.
+
+    pf = push --force-with-lease --force-if-includes
+
+[branch]
+
+    # List branches most recently committed to first.
+
+    sort = -committerdate
+
 [color "branch"]
 
     current = green bold
@@ -48,6 +61,11 @@
 
     writeCommitGraph = true
 
+    # Delete remote-tracking branches that no longer exist on the
+    # remote (every `git pull` fetches).
+
+    prune = true
+
 [help]
 
     # If a command is mistyped, make Git automatically
@@ -59,13 +77,33 @@
 
     defaultBranch = main
 
+[merge]
+
+    # Stash local changes before `git merge` / `git pull`
+    # and restore them afterwards.
+
+    autoStash = true
+
+    # Show the common ancestor in conflicts, minus lines
+    # both sides agree on.
+
+    conflictStyle = zdiff3
+
 [push]
 
     # Make `git push` automatically push relevant
     # annotated tags when pushing branches out.
 
     followTags = true
-	autoSetupRemote = true
+
+    # Set upstream on first push of a new branch.
+
+    autoSetupRemote = true
+
+    # Make `--force-with-lease` also check that the remote tip
+    # was integrated locally (not just fetched).
+
+    useForceIfIncludes = true
 
 [rebase]
 
@@ -73,6 +111,18 @@
     # point to commits that are being rebased.
 
     updateRefs = true
+
+    # Stash local changes before `git rebase` and restore them afterwards.
+
+    autoStash = true
+
+[rerere]
+
+    # Remember how conflicts were resolved and reuse that
+    # resolution when the same conflict shows up again
+    # (e.g. rebasing onto `dev` repeatedly).
+
+    enabled = true
 
 [tag]
 

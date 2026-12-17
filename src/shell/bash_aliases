@@ -2,6 +2,11 @@
 
 alias cd..="cd .."
 
+# Common `git` typos.
+
+alias gi="git"
+alias gti="git"
+
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 alias cp="cp -iv"
