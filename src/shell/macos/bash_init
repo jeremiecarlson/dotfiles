@@ -26,3 +26,19 @@ unset -f set_homebrew
 # https://docs.brew.sh/Manpage#environment
 
 export HOMEBREW_NO_AUTO_UPDATE=1
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+# Set up mise (Node and per-repo environments). Interactive shells use
+# the prompt hook; agent shells use shims, which resolve per directory
+# without a prompt.
+#
+# https://mise.jdx.dev/dev-tools/shims.html
+
+if command -v mise &> /dev/null; then
+    if [ -n "$CLAUDECODE$AI_AGENT" ]; then
+        eval "$(mise activate bash --shims)"
+    else
+        eval "$(mise activate bash)"
+    fi
+fi

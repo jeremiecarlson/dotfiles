@@ -15,6 +15,10 @@
 **/.claude/settings.local.json
 **/CLAUDE.local.md
 
+# Per-user mise config (e.g. activating a repo's virtualenv).
+
+mise.local.toml
+
 # ----------------------------------------------------------------------
 # | Miscellaneous                                                      |
 # ----------------------------------------------------------------------

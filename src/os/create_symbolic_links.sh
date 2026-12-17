@@ -27,6 +27,9 @@ create_symlinks() {
         "vim/vim"
         "vim/vimrc"
 
+        # "source|target" links to a path under $HOME.
+        "mise/config.toml|.config/mise/config.toml"
+
     )
 
     local i=""
@@ -42,8 +45,13 @@ create_symlinks() {
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     for i in "${FILES_TO_SYMLINK[@]}"; do
-        local sourceFile="$(cd .. && pwd)/$i"
+        local sourceFile="$(cd .. && pwd)/${i%|*}"
         local targetFile="$HOME/.$(printf "%s" "$i" | sed "s/.*\/\(.*\)/\1/g")"
+
+        if [[ "$i" == *"|"* ]]; then
+            targetFile="$HOME/${i#*|}"
+            mkdir -p "$(dirname "$targetFile")"
+        fi
 
         if [ ! -e "$targetFile" ] || $skipQuestions; then
             execute \

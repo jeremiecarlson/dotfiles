@@ -51,6 +51,7 @@ brew "k9s"
 brew "kubernetes-cli"
 # Ultra relevant, instant and typo-tolerant full-text search API
 brew "meilisearch"
+brew "mise"
 # Simple tool to make locally trusted development certificates
 brew "mkcert"
 # Utility for managing network connections
@@ -92,7 +93,6 @@ brew "vim"
 # Utilities to create and convert Web Open Font File (WOFF) files
 brew "woff2"
 # JavaScript package manager
-brew "yarn"
 # New zlib (gzip, deflate) compatible compressor
 brew "zopfli"
 # CLI for the Chainguard Platform
@@ -136,5 +136,3 @@ vscode "styled-components.vscode-styled-components"
 vscode "vscode-icons-team.vscode-icons"
 go "golang.org/x/tools/gopls"
 go "honnef.co/go/tools/cmd/staticcheck"
-npm "@playwright/mcp"
-npm "corepack"
