@@ -25,6 +25,7 @@ brew "buildozer"
 brew "eye-d3"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+brew "fzf"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
@@ -94,6 +95,7 @@ brew "woff2"
 # JavaScript package manager
 # New zlib (gzip, deflate) compatible compressor
 brew "zopfli"
+brew "zoxide"
 # CLI for the Chainguard Platform
 brew "chainguard-dev/tap/chainctl", trusted: true
 # Sentry command-line tool for error monitoring and debugging

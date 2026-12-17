@@ -66,3 +66,19 @@ shopt -s no_empty_cmd_completion
 # filename expansion.
 
 shopt -s nocaseglob
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+# fzf: Ctrl-R fuzzy-searches history, Ctrl-T inserts a file path,
+# Alt-C jumps into a subdirectory.
+# https://github.com/junegunn/fzf#setting-up-shell-integration
+
+command -v fzf &> /dev/null \
+    && eval "$(fzf --bash)"
+
+# zoxide: `z web` jumps to the most-used directory matching "web",
+# `zi` picks one interactively (via fzf).
+# https://github.com/ajeetdsouza/zoxide
+
+command -v zoxide &> /dev/null \
+    && eval "$(zoxide init bash)"
