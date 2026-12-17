@@ -5,6 +5,31 @@
 
     pf = push --force-with-lease --force-if-includes
 
+    # Bring the current branch up to date:
+    #   - on `dev` / `main`: pull
+    #   - on any other branch: update local `dev` (or the branch given,
+    #     or `main` if there's no `dev`) without switching, then merge it
+    # Then run `pnpm install` if `pnpm-lock.yaml` changed.
+    #
+    # Usage: git sync [base]
+
+    sync = "!f() { \
+        base=\"$1\"; \
+        if [ -z \"$base\" ]; then \
+            base=dev; \
+            git rev-parse -q --verify origin/dev > /dev/null || base=main; \
+        fi; \
+        branch=\"$(git symbolic-ref --short HEAD)\" || return 1; \
+        before=\"$(git rev-parse HEAD)\"; \
+        case \"$branch\" in \
+            dev|main|\"$base\") git pull || return 1 ;; \
+            *) git fetch origin \"$base:$base\" && git merge --no-edit \"$base\" || return 1 ;; \
+        esac; \
+        if [ -f pnpm-lock.yaml ] && ! git diff --quiet \"$before\" HEAD -- pnpm-lock.yaml; then \
+            pnpm install; \
+        fi; \
+    }; f"
+
 [branch]
 
     # List branches most recently committed to first.
