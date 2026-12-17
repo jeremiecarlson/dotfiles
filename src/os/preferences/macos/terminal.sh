@@ -23,8 +23,13 @@ execute "./set_terminal_theme.applescript" \
     "Set custom terminal theme"
 
 # Ensure Touch ID is used when `sudo` is required.
+#
+# Use `sudo_local` (survives macOS updates and is included at the top
+# of /etc/pam.d/sudo). Appending to /etc/pam.d/sudo itself put
+# `pam_tid` after the password check, so Touch ID was never offered.
 
-if ! grep -q "pam_tid.so" "/etc/pam.d/sudo"; then
-    execute "sudo sh -c 'echo \"auth sufficient pam_tid.so\" >> /etc/pam.d/sudo'" \
+if ! grep -qs "^auth.*pam_tid.so" "/etc/pam.d/sudo_local"; then
+    execute "sed 's/^#auth/auth/' /etc/pam.d/sudo_local.template \
+                | sudo tee /etc/pam.d/sudo_local > /dev/null" \
         "Use Touch ID to authenticate sudo"
 fi
