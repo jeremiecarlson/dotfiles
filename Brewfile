@@ -59,7 +59,6 @@ brew "netcat"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
 # Development kit for the Java programming language
-brew "openjdk"
 # PDF processor written in Go
 brew "pdfcpu"
 # Pinentry for GPG on Mac

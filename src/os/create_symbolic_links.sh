@@ -21,7 +21,6 @@ create_symlinks() {
         "shell/inputrc"
 
         "git/gitattributes"
-        "git/gitconfig"
         "git/gitignore"
 
         "vim/vim"

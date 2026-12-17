@@ -30,6 +30,33 @@ export PATH" \
 
 }
 
+# ~/.gitconfig is a real, untracked file that includes the tracked
+# config, so tools running `git config --global` (gh, git-lfs,
+# scalar, ...) don't write into the dotfiles repo.
+
+create_gitconfig() {
+    local -r FILE_PATH="$HOME/.gitconfig"
+    local -r TRACKED="$(cd .. && pwd)/git/gitconfig"
+
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    if [ -L "$FILE_PATH" ]; then
+        rm "$FILE_PATH"
+    fi
+
+    if [ ! -e "$FILE_PATH" ]; then
+        printf "%s\n" \
+            "# Untracked: tools that run \`git config --global\` write here." \
+            "[include]" \
+            "    path = $TRACKED" \
+            > "$FILE_PATH"
+    fi
+
+    print_result $? "$FILE_PATH"
+}
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
 create_gitconfig_local() {
     local -r FILE_PATH="$HOME/.gitconfig.local"
 
@@ -73,6 +100,7 @@ main() {
     print_in_purple "\n • Create local config files\n\n"
 
     create_bash_local
+    create_gitconfig
     create_gitconfig_local
     create_vimrc_local
 }
