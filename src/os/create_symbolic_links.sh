@@ -18,14 +18,11 @@ create_symlinks() {
         "shell/bash_profile"
         "shell/bash_prompt"
         "shell/bashrc"
-        "shell/curlrc"
         "shell/inputrc"
 
         "git/gitattributes"
         "git/gitconfig"
         "git/gitignore"
-
-        "tmux/tmux.conf"
 
         "vim/vim"
         "vim/vimrc"

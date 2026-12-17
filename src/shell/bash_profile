@@ -36,10 +36,10 @@ source_bash_files() {
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     builtin cd "$(dirname "$(readlink "${BASH_SOURCE[0]}")")" \
-        && . "../os/utils.sh"
+        || return
 
     # shellcheck disable=SC2034
-    declare -r OS="$(get_os)"
+    declare -r OS="macos"
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

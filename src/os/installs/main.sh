@@ -7,4 +7,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")" \
 
 print_in_purple "\n • Installs\n\n"
 
-"./$(get_os)/main.sh"
+./macos/xcode.sh
+./macos/homebrew.sh
+
+execute \
+    "brew bundle --file=../../../Brewfile" \
+    "Install everything in the Brewfile"

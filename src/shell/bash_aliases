@@ -1,8 +1,5 @@
 #!/bin/bash
 
-alias ..="cd .."
-alias ...="cd ../.."
-alias ....="cd ../../.."
 alias cd..="cd .."
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -18,24 +15,3 @@ alias mkdir="mkdir -pv"
 alias mv="mv -iv"
 #             │└─ list moved files
 #             └─ prompt before overwriting an existing file
-
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-alias :q="exit"
-alias c="clear"
-alias d="cd ~/Desktop"
-alias e="vim --"
-alias g="git"
-alias ll="ls -lA"
-alias n="npm"
-alias p="cd ~/projects"
-alias path='printf "%b\n" "${PATH//:/\\n}"'
-alias q="exit"
-alias t="tmux"
-alias y="yarn"
-
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-# Load OS specific configs.
-
-. "$OS/bash_aliases"

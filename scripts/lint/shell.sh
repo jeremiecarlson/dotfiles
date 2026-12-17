@@ -11,11 +11,10 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 find \
     src/os \
     src/shell \
-    scripts/**/*.sh \
+    scripts \
     -type f \
     ! -path 'src/**/*.applescript' \
     ! -path 'src/**/*.terminal' \
-    ! -path 'src/shell/curlrc' \
     ! -path 'src/shell/inputrc' \
     -exec shellcheck \
             --exclude=SC1090 \
