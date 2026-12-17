@@ -1,5 +1,7 @@
 #!/bin/bash
 
+declare LOCAL_SHELL_CONFIG_FILE="$HOME/.bash.local"
+
 answer_is_yes() {
     [[ "$REPLY" =~ ^[Yy]$ ]] \
         && return 0 \
@@ -18,7 +20,6 @@ ask_for_confirmation() {
 }
 
 ask_for_sudo() {
-
     # Ask for the administrator password upfront.
 
     sudo -v &> /dev/null
@@ -33,7 +34,6 @@ ask_for_sudo() {
         sleep 60
         kill -0 "$$" || exit
     done &> /dev/null &
-
 }
 
 cmd_exists() {
@@ -41,18 +41,15 @@ cmd_exists() {
 }
 
 kill_all_subprocesses() {
-
     local i=""
 
     for i in $(jobs -p); do
         kill "$i"
         wait "$i" &> /dev/null
     done
-
 }
 
 execute() {
-
     local -r CMDS="$1"
     local -r MSG="${2:-$1}"
     local -r TMP_FILE="$(mktemp /tmp/XXXXX)"
@@ -108,7 +105,6 @@ execute() {
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     return $exitCode
-
 }
 
 get_answer() {
@@ -116,7 +112,6 @@ get_answer() {
 }
 
 get_os() {
-
     local os=""
     local kernelName=""
 
@@ -124,21 +119,16 @@ get_os() {
 
     kernelName="$(uname -s)"
 
-    if [ "$kernelName" == "Darwin" ]; then
+    if [ "$kernelName" = "Darwin" ]; then
         os="macos"
-    elif [ "$kernelName" == "Linux" ] && \
-         [ -e "/etc/os-release" ]; then
-        os="$(. /etc/os-release; printf "%s" "$ID")"
     else
         os="$kernelName"
     fi
 
     printf "%s" "$os"
-
 }
 
 get_os_version() {
-
     local os=""
     local version=""
 
@@ -146,14 +136,11 @@ get_os_version() {
 
     os="$(get_os)"
 
-    if [ "$os" == "macos" ]; then
+    if [ "$os" = "macos" ]; then
         version="$(sw_vers -productVersion)"
-    elif [ -e "/etc/os-release" ]; then
-        version="$(. /etc/os-release; printf "%s" "$VERSION_ID")"
     fi
 
     printf "%s" "$version"
-
 }
 
 is_git_repository() {
@@ -161,11 +148,10 @@ is_git_repository() {
 }
 
 is_supported_version() {
-
     # shellcheck disable=SC2206
-    declare -a v1=(${1//./ })
+    local -a v1=(${1//./ })
     # shellcheck disable=SC2206
-    declare -a v2=(${2//./ })
+    local -a v2=(${2//./ })
     local i=""
 
     # Fill empty positions in v1 with zeros.
@@ -173,9 +159,7 @@ is_supported_version() {
         v1[i]=0
     done
 
-
     for (( i=0; i<${#v1[@]}; i++ )); do
-
         # Fill empty positions in v2 with zeros.
         if [[ -z ${v2[i]} ]]; then
             v2[i]=0
@@ -186,9 +170,7 @@ is_supported_version() {
         elif (( 10#${v1[i]} > 10#${v2[i]} )); then
             return 0
         fi
-
     done
-
 }
 
 mkd() {
@@ -243,7 +225,6 @@ print_question() {
 }
 
 print_result() {
-
     if [ "$1" -eq 0 ]; then
         print_success "$2"
     else
@@ -251,7 +232,6 @@ print_result() {
     fi
 
     return "$1"
-
 }
 
 print_success() {
@@ -262,15 +242,16 @@ print_warning() {
     print_in_yellow "   [!] $1\n"
 }
 
-set_trap() {
+reload_local_shell_configs() {
+    . "$LOCAL_SHELL_CONFIG_FILE"
+}
 
+set_trap() {
     trap -p "$1" | grep "$2" &> /dev/null \
         || trap '$2' "$1"
-
 }
 
 skip_questions() {
-
      while :; do
         case $1 in
             -y|--yes) return 0;;
@@ -280,15 +261,12 @@ skip_questions() {
     done
 
     return 1
-
 }
 
 show_spinner() {
-
     local -r FRAMES='/-\|'
 
-    # shellcheck disable=SC2034
-    local -r NUMBER_OR_FRAMES=${#FRAMES}
+    local -r NUMBER_OF_FRAMES=${#FRAMES}
 
     local -r CMDS="$2"
     local -r MSG="$3"
@@ -299,44 +277,31 @@ show_spinner() {
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-    # Note: In order for the Travis CI site to display
-    # things correctly, it needs special treatment, hence,
-    # the "is Travis CI?" checks.
+    # Provide more space so that the text hopefully
+    # doesn't reach the bottom line of the terminal window.
+    #
+    # This is a workaround for escape sequences not tracking
+    # the buffer position (accounting for scrolling).
+    #
+    # See also: https://unix.stackexchange.com/a/278888
 
-    if [ "$TRAVIS" != "true" ]; then
+    printf "\n\n\n"
+    tput cuu 3
 
-        # Provide more space so that the text hopefully
-        # doesn't reach the bottom line of the terminal window.
-        #
-        # This is a workaround for escape sequences not tracking
-        # the buffer position (accounting for scrolling).
-        #
-        # See also: https://unix.stackexchange.com/a/278888
-
-        printf "\n\n\n"
-        tput cuu 3
-
-        tput sc
-
-    fi
+    tput sc
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     # Display spinner while the commands are being executed.
 
     while kill -0 "$PID" &>/dev/null; do
-
-        frameText="   [${FRAMES:i++%NUMBER_OR_FRAMES:1}] $MSG"
+        frameText="   [${FRAMES:i++%NUMBER_OF_FRAMES:1}] $MSG"
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
         # Print frame text.
 
-        if [ "$TRAVIS" != "true" ]; then
-            printf "%s\n" "$frameText"
-        else
-            printf "%s" "$frameText"
-        fi
+        printf "%s\n" "$frameText"
 
         sleep 0.2
 
@@ -344,12 +309,18 @@ show_spinner() {
 
         # Clear frame text.
 
-        if [ "$TRAVIS" != "true" ]; then
-            tput rc
-        else
-            printf "\r"
-        fi
-
+        tput rc
     done
+}
 
+update_local_shell_configs() {
+    declare -r LOCAL_SHELL_CONFIG_FILE="$HOME/.bash.local"
+
+    if ! grep "$1" < "$LOCAL_SHELL_CONFIG_FILE" &> /dev/null; then
+        execute \
+            "printf '%s\n' '$1' >> $LOCAL_SHELL_CONFIG_FILE" \
+            "Update '$LOCAL_SHELL_CONFIG_FILE'"
+    fi
+
+    reload_local_shell_configs
 }

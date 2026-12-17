@@ -2,37 +2,19 @@
 
 if command -v brew &> /dev/null; then
 
-    declare BREW_PREFIX="$(brew --prefix 2> /dev/null)"
-    declare BASH_COMPLETION_PATH="$BREW_PREFIX/etc/profile.d/bash_completion.sh"
+    declare -r BASH_COMPLETION_PATH="$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh"
 
     if [ -r "$BASH_COMPLETION_PATH" ]; then
 
         # Ensure existing `bash-completion@1` continues to work.
         # https://github.com/Homebrew/homebrew-core/pull/36254
 
-        export BASH_COMPLETION_COMPAT_DIR="$BREW_PREFIX/etc/bash_completion.d"
-
-        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        export BASH_COMPLETION_COMPAT_DIR="$HOMEBREW_PREFIX/etc/bash_completion.d"
 
         # Use the latest `bash-completion`.
 
         . "$BASH_COMPLETION_PATH"
 
-        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-        # Load git completion if available
-        if [ -f "$BREW_PREFIX/etc/bash_completion.d/git-completion.bash" ]; then
-            . "$BREW_PREFIX/etc/bash_completion.d/git-completion.bash"
-        fi
-
-        # Make Bash complete the `g` alias just like it does `git`.
-        # Only if __git_complete function is available
-        if command -v __git_complete &> /dev/null; then
-            __git_complete g git
-        fi
-
     fi
 
-elif [ -f /etc/bash_completion ]; then
-    . /etc/bash_completion;
 fi

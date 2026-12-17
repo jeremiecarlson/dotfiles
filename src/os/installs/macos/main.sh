@@ -8,6 +8,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")" \
 
 ./xcode.sh
 ./homebrew.sh
+
+reload_local_shell_configs
 ./bash.sh
 
 ./git.sh
@@ -22,5 +24,5 @@ cd "$(dirname "${BASH_SOURCE[0]}")" \
 ./tmux.sh
 ./video_tools.sh
 ./../vim.sh
-./vscode.sh
+./vscodium.sh
 ./web_font_tools.sh

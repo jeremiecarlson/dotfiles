@@ -6,62 +6,41 @@ cd "$(dirname "${BASH_SOURCE[0]}")" \
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 add_ssh_configs() {
-
     printf "%s\n" \
         "Host github.com" \
         "  IdentityFile $1" \
         "  LogLevel ERROR" >> ~/.ssh/config
 
     print_result $? "Add SSH configs"
-
 }
 
 copy_public_ssh_key_to_clipboard () {
-
     if cmd_exists "pbcopy"; then
-
         pbcopy < "$1"
         print_result $? "Copy public SSH key to clipboard"
-
-    elif cmd_exists "xclip"; then
-
-        xclip -selection clip < "$1"
-        print_result $? "Copy public SSH key to clipboard"
-
     else
         print_warning "Please copy the public SSH key ($1) to clipboard"
     fi
-
 }
 
 generate_ssh_keys() {
-
     ask "Please provide an email address: " && printf "\n"
-    ssh-keygen -t rsa -b 4096 -C "$(get_answer)" -f "$1"
+    ssh-keygen -t ed25519 -C "$(get_answer)" -f "$1"
 
     print_result $? "Generate SSH keys"
-
 }
 
 open_github_ssh_page() {
+    local -r GITHUB_SSH_URL="https://github.com/settings/ssh"
 
-    declare -r GITHUB_SSH_URL="https://github.com/settings/ssh"
-
-    # The order of the following checks matters
-    # as on Ubuntu there is also a utility called `open`.
-
-    if cmd_exists "xdg-open"; then
-        xdg-open "$GITHUB_SSH_URL"
-    elif cmd_exists "open"; then
+    if cmd_exists "open"; then
         open "$GITHUB_SSH_URL"
     else
         print_warning "Please add the public SSH key to GitHub ($GITHUB_SSH_URL)"
     fi
-
 }
 
 set_github_ssh_key() {
-
     local sshKeyFileName="$HOME/.ssh/github"
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -81,26 +60,20 @@ set_github_ssh_key() {
     open_github_ssh_page
     test_ssh_connection \
         && rm "${sshKeyFileName}.pub"
-
 }
 
 test_ssh_connection() {
-
     while true; do
-
         ssh -T git@github.com &> /dev/null
         [ $? -eq 1 ] && break
 
         sleep 5
-
     done
-
 }
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 main() {
-
     print_in_purple "\n • Set up GitHub SSH keys\n\n"
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -121,7 +94,6 @@ main() {
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     print_result $? "Set up GitHub SSH keys"
-
 }
 
 main

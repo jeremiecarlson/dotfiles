@@ -6,11 +6,10 @@ cd "$(dirname "${BASH_SOURCE[0]}")" \
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 brew_install() {
-
-    declare -r ARGUMENTS="$3"
-    declare -r FORMULA="$2"
-    declare -r FORMULA_READABLE_NAME="$1"
-    declare -r TAP_VALUE="$4"
+    local -r ARGUMENTS="$3"
+    local -r FORMULA="$2"
+    local -r FORMULA_READABLE_NAME="$1"
+    local -r TAP_VALUE="$4"
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -35,6 +34,21 @@ brew_install() {
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+    # If the specified formula/cask comes from a non-official tap,
+    # trust it by default so `Homebrew` may load it.
+
+    if [ -n "$TAP_VALUE" ] || [[ "$FORMULA" == */* ]]; then
+        local -r trustTarget="${TAP_VALUE:+$TAP_VALUE/}$FORMULA"
+        local -r trustType="$( [[ "$ARGUMENTS" == *--cask* ]] && printf "cask" || printf "formula" )"
+
+        if ! brew trust "--$trustType" "$trustTarget" &> /dev/null; then
+            print_error "$FORMULA_READABLE_NAME ('brew trust --$trustType $trustTarget' failed)"
+            return 1
+        fi
+    fi
+
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
     # Install the specified formula.
 
     # shellcheck disable=SC2086
@@ -42,14 +56,12 @@ brew_install() {
         print_success "$FORMULA_READABLE_NAME"
     else
         execute \
-            "brew install $FORMULA $ARGUMENTS" \
+            "brew install --yes $FORMULA $ARGUMENTS" \
             "$FORMULA_READABLE_NAME"
     fi
-
 }
 
 brew_prefix() {
-
     local path=""
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -61,25 +73,34 @@ brew_prefix() {
         print_error "Homebrew (get prefix)"
         return 1
     fi
-
 }
 
 brew_tap() {
-    brew tap "$1" &> /dev/null
+    brew tap "$1" &> /dev/null \
+        && brew trust "$1" &> /dev/null
 }
 
 brew_update() {
-
     execute \
         "brew update" \
         "Homebrew (update)"
-
 }
 
 brew_upgrade() {
+    execute \
+        "brew upgrade --yes" \
+        "Homebrew (upgrade)"
+}
+
+remove_quarantine_attribute() {
+    declare -r APP_PATH="$1"
+    declare -r APP_READABLE_NAME="$2"
+
+    # Remove the quarantine attribute set by macOS on downloaded
+    # apps to avoid the "is damaged and can't be opened" or
+    # gatekeeper warnings on first launch.
 
     execute \
-        "brew upgrade" \
-        "Homebrew (upgrade)"
-
+        "sudo xattr -rd com.apple.quarantine '$APP_PATH'" \
+        "$APP_READABLE_NAME (remove quarantine attribute)"
 }
