@@ -7,6 +7,13 @@ cd "$(dirname "${BASH_SOURCE[0]}")" \
 
 print_in_purple "\n   Safari\n\n"
 
+# A new "Full Disk Access" grant may only apply once the terminal is reopened.
+if ! ls "$HOME/Library/Containers/com.apple.Safari/Data" &> /dev/null; then
+    print_error "Skipped: the terminal doesn't have \"Full Disk Access\""
+    print_error "Grant it, quit and reopen the terminal, then run: $PWD/safari.sh"
+    exit 1
+fi
+
 execute "defaults write com.apple.Safari AutoOpenSafeDownloads -bool false" \
     "Disable opening 'safe' files automatically"
 

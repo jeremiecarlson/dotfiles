@@ -18,7 +18,7 @@ if ! ls "$HOME/Library/Containers/com.apple.Safari/Data" &> /dev/null; then
     open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
 
     # Ask the user to grant "Full Disk Access".
-    ask "Please grant the terminal \"Full Disk Access\" and then press any key to continue. "
+    ask "Please grant the terminal \"Full Disk Access\" and then press Enter to continue. "
 fi
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
