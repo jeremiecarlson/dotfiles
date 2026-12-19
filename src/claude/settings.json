@@ -50,7 +50,5 @@
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "feedbackSurveyState": {
-    "lastShownTime": 1754086790041
-  }
+  "theme": "auto"
 }

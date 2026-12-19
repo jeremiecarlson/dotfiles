@@ -25,6 +25,7 @@ brew "buildozer"
 brew "eye-d3"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
 brew "gh"
@@ -52,15 +53,18 @@ brew "k9s"
 brew "kubernetes-cli"
 # Ultra relevant, instant and typo-tolerant full-text search API
 brew "meilisearch"
+# Polyglot runtime manager (asdf rust clone)
 brew "mise"
 # Simple tool to make locally trusted development certificates
 brew "mkcert"
 # Utility for managing network connections
 brew "netcat"
-brew "opencode"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
-# Development kit for the Java programming language
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# AI coding agent, built for the terminal
+brew "opencode"
 # PDF processor written in Go
 brew "pdfcpu"
 # Pinentry for GPG on Mac
@@ -81,8 +85,6 @@ brew "pre-commit"
 brew "pyenv"
 # Persistent key-value database, with built-in net interface
 brew "redis"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
 # Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
 # Find and verify credentials
@@ -93,9 +95,9 @@ brew "unixodbc"
 brew "vim"
 # Utilities to create and convert Web Open Font File (WOFF) files
 brew "woff2"
-# JavaScript package manager
 # New zlib (gzip, deflate) compatible compressor
 brew "zopfli"
+# Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Sentry command-line tool for error monitoring and debugging
 brew "getsentry/tools/sentry", trusted: true
@@ -107,10 +109,14 @@ brew "microsoft/mssql-release/mssql-tools18", trusted: true
 brew "tilt-dev/tap/tilt", trusted: true
 # CLI for the Chainguard Platform
 cask "chainguard-dev/tap/chainctl", trusted: true
-# Web browser
+# Anthropic's official Claude AI desktop app
 cask "claude"
+# Web browser
 cask "firefox"
+# Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Web browser
+cask "google-chrome"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
 # Local-first alternative to Logitech Options+ for HID++ devices

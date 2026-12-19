@@ -44,7 +44,7 @@ Mac. It follows [AGENTS.md](AGENTS.md): it fills in the checklist below
 Refresh the Brewfile after installing or removing something:
 
 ```bash
-brew bundle dump --file=Brewfile --force --describe
+brew bundle dump --file=Brewfile --force
 ```
 
 ## What's in it
@@ -64,6 +64,8 @@ Handy bits: `cc` (Claude Code, Mac kept awake, args pass through),
 
 * `~/.bash.local`: machine- and work-specific exports and `PATH`.
 * `~/.gitconfig.local`: name, email, credential helpers.
+* `~/.claude/settings.json`: copied once from `src/claude/settings.json`,
+  because Claude Code writes to it. Copy changes worth keeping back by hand.
 * `mise.local.toml` (globally gitignored): per-repo environment,
   e.g. activating a virtualenv.
 

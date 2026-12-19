@@ -46,9 +46,10 @@ for a password. Several steps also need the GUI. Split the work:
   `git config --global` write to the untracked `~/.gitconfig`.
 - **Links**: add new dotfiles to `FILES_TO_SYMLINK` in
   `src/os/create_symbolic_links.sh` (`"dir/file"` → `~/.file`, or
-  `"dir/file|path/under/home"`).
+  `"dir/file|path/under/home"`). `~/.claude/settings.json` is a copy, not a
+  link (`create_local_config_files.sh`), because Claude Code writes to it.
 - **Brewfile**: after installing or removing packages, run
-  `brew bundle dump --file=Brewfile --force --describe` and review the diff.
+  `brew bundle dump --file=Brewfile --force` and review the diff.
 - **Before committing**: `scripts/lint/shell.sh` (CI runs it) and
   `scripts/doctor.sh`.
 - **Upstream** is alrra/dotfiles. Review with `git log main..upstream/main`,

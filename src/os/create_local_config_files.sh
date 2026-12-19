@@ -11,18 +11,10 @@ create_bash_local() {
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     if [ ! -e "$FILE_PATH" ]; then
-        local -r DOTFILES_BIN_DIR="$(dirname "$(pwd)")/bin/"
-
         printf "%s\n" \
 "#!/bin/bash
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-# Set PATH additions.
-
-PATH=\"$DOTFILES_BIN_DIR:\$PATH\"
-
-export PATH" \
+# Machine- and work-specific exports and PATH additions." \
         >> "$FILE_PATH"
     fi
 
@@ -85,6 +77,26 @@ create_gitconfig_local() {
     print_result $? "$FILE_PATH"
 }
 
+# Claude Code writes its own state to ~/.claude/settings.json, so copy
+# the tracked defaults instead of linking them into the repo.
+
+create_claude_settings() {
+    local -r FILE_PATH="$HOME/.claude/settings.json"
+
+    # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    if [ -L "$FILE_PATH" ]; then
+        rm "$FILE_PATH"
+    fi
+
+    if [ ! -e "$FILE_PATH" ]; then
+        mkdir -p "$(dirname "$FILE_PATH")" \
+            && cp "../claude/settings.json" "$FILE_PATH"
+    fi
+
+    print_result $? "$FILE_PATH"
+}
+
 create_vimrc_local() {
     local -r FILE_PATH="$HOME/.vimrc.local"
 
@@ -103,6 +115,7 @@ main() {
     print_in_purple "\n • Create local config files\n\n"
 
     create_bash_local
+    create_claude_settings
     create_gitconfig
     create_gitconfig_local
     create_vimrc_local

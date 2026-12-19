@@ -33,7 +33,10 @@ links_ok() {
         else
             target="$HOME/.${entry##*/}"
         fi
-        [ "$(readlink "$target")" = "$REPO/src/${entry%|*}" ] || return 1
+        # Compare files, not path text: ~/projects and ~/Projects are the
+        # same folder on a case-insensitive disk.
+        [ -L "$target" ] && [ "$target" -ef "$REPO/src/${entry%|*}" ] \
+            || return 1
     done < <(sed -n '/FILES_TO_SYMLINK=(/,/^ *)/ s/^ *"\([^"]*\)"$/\1/p' \
                  src/os/create_symbolic_links.sh)
 }
