@@ -44,12 +44,15 @@ create_gitconfig() {
         rm "$FILE_PATH"
     fi
 
-    if [ ! -e "$FILE_PATH" ]; then
+    # The file may already exist without the include (e.g. `gh auth login`
+    # ran before setup), so check for the include, not the file.
+
+    if ! grep -qsF "path = $TRACKED" "$FILE_PATH"; then
         printf "%s\n" \
             "# Untracked: tools that run \`git config --global\` write here." \
             "[include]" \
             "    path = $TRACKED" \
-            > "$FILE_PATH"
+            >> "$FILE_PATH"
     fi
 
     print_result $? "$FILE_PATH"

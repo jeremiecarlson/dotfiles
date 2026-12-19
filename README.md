@@ -15,6 +15,7 @@ That downloads the repo, then:
 1. symlinks `src/*` into `$HOME` and creates the untracked local files,
 2. installs Xcode, Homebrew, the [`Brewfile`](Brewfile) (accepting
    Microsoft's ODBC driver license), Git LFS, Claude Code, and mise tools,
+   and makes Homebrew's Bash the login shell,
 3. applies macOS preferences (`src/os/preferences/macos`), including
    Touch ID for `sudo`,
 4. signs in to GitHub with `gh` (HTTPS, no SSH key) and points the repo

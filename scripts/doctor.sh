@@ -58,6 +58,8 @@ check "mise tools installed" \
 check "GitHub CLI signed in" gh auth status
 check "Claude Code on PATH" bash -lc 'command -v claude'
 check "Touch ID for sudo" grep -q '^auth.*pam_tid.so' /etc/pam.d/sudo_local
+check "Login shell is Homebrew's Bash (src/os/installs/macos/bash.sh)" \
+    bash -c '[ "$(dscl . -read "/Users/$USER" UserShell)" = "UserShell: /opt/homebrew/bin/bash" ]'
 check "Login shell starts without errors" login_shell_clean
 
 printf "\n"

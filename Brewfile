@@ -74,7 +74,7 @@ brew "pngquant"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # Object-relational database system
-brew "postgresql@14"
+brew "postgresql@18", link: true
 # Framework for managing multi-language pre-commit hooks
 brew "pre-commit"
 # Python version management
@@ -97,8 +97,6 @@ brew "woff2"
 # New zlib (gzip, deflate) compatible compressor
 brew "zopfli"
 brew "zoxide"
-# CLI for the Chainguard Platform
-brew "chainguard-dev/tap/chainctl", trusted: true
 # Sentry command-line tool for error monitoring and debugging
 brew "getsentry/tools/sentry", trusted: true
 # ODBC Driver for Microsoft(R) SQL Server(R)
@@ -107,6 +105,8 @@ brew "microsoft/mssql-release/msodbcsql18", trusted: true
 brew "microsoft/mssql-release/mssql-tools18", trusted: true
 # A dev environment as code for microservice apps
 brew "tilt-dev/tap/tilt", trusted: true
+# CLI for the Chainguard Platform
+cask "chainguard-dev/tap/chainctl", trusted: true
 # Web browser
 cask "claude"
 cask "firefox"

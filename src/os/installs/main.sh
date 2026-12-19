@@ -20,6 +20,8 @@ execute \
     "HOMEBREW_ACCEPT_EULA=Y brew bundle --file=../../../Brewfile" \
     "Install everything in the Brewfile"
 
+./macos/bash.sh
+
 execute \
     "git lfs install" \
     "Set up Git LFS"

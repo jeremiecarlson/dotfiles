@@ -33,8 +33,8 @@ for a password. Several steps also need the GUI. Split the work:
      requirements, then a `mise.local.toml` with
      `[env] _.python.venv = { path = "pyvenv" }` and
      `LDFLAGS`/`CPPFLAGS` pointing at `/opt/homebrew/opt/unixodbc`.
-4. Run `scripts/doctor.sh` again until it passes. Tell the user to open a
-   new terminal tab.
+4. Run `scripts/doctor.sh` again until it passes. Tell the user to quit
+   and reopen their terminal (the login shell may have changed).
 
 ## Changing this repo
 
